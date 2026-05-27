@@ -191,10 +191,20 @@ export function mediaFileKey(stageId: string, elementId: string): string {
   return `${stageId}:${elementId}`;
 }
 
+/**
+ * StudyCheckin table - Daily study check-in records
+ */
+export interface StudyCheckinRecord {
+  date: string; // Primary key: YYYY-MM-DD
+  content: string; // What was learned today
+  createdAt: number; // Timestamp when checked in
+  updatedAt: number; // Timestamp when updated
+}
+
 // ==================== Database Definition ====================
 
 const DATABASE_NAME = 'MAIC-Database';
-const _DATABASE_VERSION = 10;
+const _DATABASE_VERSION = 11;
 
 /**
  * MAIC Database Instance
@@ -205,13 +215,14 @@ class MAICDatabase extends Dexie {
   scenes!: EntityTable<SceneRecord, 'id'>;
   audioFiles!: EntityTable<AudioFileRecord, 'id'>;
   imageFiles!: EntityTable<ImageFileRecord, 'id'>;
-  snapshots!: EntityTable<Snapshot, 'id'>; // Undo/redo snapshots (legacy)
+  snapshots!: EntityTable<Snapshot, 'id'>;
   chatSessions!: EntityTable<ChatSessionRecord, 'id'>;
   playbackState!: EntityTable<PlaybackStateRecord, 'stageId'>;
   stageOutlines!: EntityTable<StageOutlinesRecord, 'stageId'>;
   mediaFiles!: EntityTable<MediaFileRecord, 'id'>;
   generatedAgents!: EntityTable<GeneratedAgentRecord, 'id'>;
   voiceProfiles!: EntityTable<VoiceProfileRecord, 'id'>;
+  studyCheckins!: EntityTable<StudyCheckinRecord, 'date'>;
 
   constructor() {
     super(DATABASE_NAME);
@@ -377,6 +388,22 @@ class MAICDatabase extends Dexie {
       mediaFiles: 'id, stageId, [stageId+type]',
       generatedAgents: 'id, stageId',
       voiceProfiles: 'id, providerId, kind, updatedAt',
+    });
+
+    // Version 11: Add studyCheckins table for daily study check-in
+    this.version(11).stores({
+      stages: 'id, updatedAt',
+      scenes: 'id, stageId, order, [stageId+order]',
+      audioFiles: 'id, createdAt',
+      imageFiles: 'id, createdAt',
+      snapshots: '++id',
+      chatSessions: 'id, stageId, [stageId+createdAt]',
+      playbackState: 'stageId',
+      stageOutlines: 'stageId',
+      mediaFiles: 'id, stageId, [stageId+type]',
+      generatedAgents: 'id, stageId',
+      voiceProfiles: 'id, providerId, kind, updatedAt',
+      studyCheckins: 'date',
     });
   }
 }

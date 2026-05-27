@@ -11,8 +11,8 @@
   },
   "toolbar": {
     "pdfParser": "解析器",
-    "pdfUpload": "上傳 PDF",
-    "removePdf": "移除檔案",
+    "fileUpload": "上傳檔案",
+    "removeFile": "移除檔案",
     "webSearchOn": "已開啟",
     "webSearchOff": "點擊開啟",
     "webSearchDesc": "生成前搜尋網路取得最新資料，讓內容更豐富準確",
@@ -297,7 +297,7 @@
     "searchPlaceholder": "搜尋課程..."
   },
   "upload": {
-    "pdfSizeLimit": "支援最大50MB的PDF檔案",
+    "fileSizeLimit": "支援 PDF、Word 和圖片檔案，最大50MB",
     "generateFailed": "生成課堂失敗，請重試",
     "requirementPlaceholder": "輸入你想學的任何內容，例如：\n「從零學 Python，30 分鐘寫出第一個程式」\n「用白板為我講解傅立葉轉換」\n「阿瓦隆桌遊怎麼玩」",
     "requirementRequired": "請輸入課程需求",

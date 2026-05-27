@@ -11,8 +11,8 @@
   },
   "toolbar": {
     "pdfParser": "解析器",
-    "pdfUpload": "上传 PDF",
-    "removePdf": "移除文件",
+    "fileUpload": "上传文件",
+    "removeFile": "移除文件",
     "webSearchOn": "已开启",
     "webSearchOff": "点击开启",
     "webSearchDesc": "生成前搜索网络获取最新资料，让内容更丰富准确",
@@ -312,11 +312,11 @@
     "searchEmpty": "没有找到匹配的课程"
   },
   "upload": {
-    "pdfSizeLimit": "支持最大50MB的PDF文件",
+    "fileSizeLimit": "支持 PDF、Word 和图片文件，最大50MB",
     "generateFailed": "生成课堂失败，请重试",
     "requirementPlaceholder": "输入你想学的任何内容，例如：\n「从零学 Python，30 分钟写出第一个程序」\n「用白板给我讲解傅里叶变换」\n「阿瓦隆桌游怎么玩」",
     "requirementRequired": "请输入课程需求",
-    "fileTooLarge": "文件过大，请选择小于50MB的PDF文件"
+    "fileTooLarge": "文件过大，请选择小于50MB的文件"
   },
   "generation": {
     "analyzingPdf": "解析 PDF 文档",
@@ -1038,9 +1038,64 @@
     "speed": "语速",
     "language": "语言"
   },
+  "checkin": {
+    "checkIn": "学习打卡",
+    "checkedIn": "今日已打卡",
+    "title": "学习打卡",
+    "whatLearned": "今天学习了什么？",
+    "contentPlaceholder": "写下你今天的学习心得或收获...",
+    "save": "保存",
+    "saving": "保存中...",
+    "cancel": "取消",
+    "edit": "编辑",
+    "done": "已完成",
+    "close": "关闭",
+    "history": "打卡记录",
+    "showAll": "查看全部",
+    "writeReflection": "写点学习感悟...",
+    "checkInNow": "立即打卡",
+    "today": "今天",
+    "yesterday": "昨天"
+  },
   "accessCode": {
     "title": "请输入访问码",
     "placeholder": "访问码",
     "error": "访问码错误，请重试。"
+  },
+  "dashboard": {
+    "title": "教学仪表盘",
+    "subtitle": "AI 课堂数据分析与洞察",
+    "totalCourses": "课程总数",
+    "totalScenes": "场景总数",
+    "chatMessages": "聊天消息",
+    "studyDays": "学习天数",
+    "aiAgents": "AI 智能体",
+    "sessions": "个会话",
+    "dayStreak": "天连续打卡",
+    "courseTrend": "课程生成趋势",
+    "courseTrendDesc": "每月创建课程数",
+    "sceneDistribution": "场景类型分布",
+    "sceneDistributionDesc": "课程内容构成分析",
+    "sceneSlide": "幻灯片",
+    "sceneQuiz": "测验",
+    "sceneInteractive": "交互式",
+    "scenePbl": "项目制学习",
+    "chatActivity": "课程聊天活跃度",
+    "chatActivityDesc": "各课程的消息数量分布",
+    "recentCourses": "最近课程",
+    "recentCoursesDesc": "最新创建的课堂",
+    "studyActivity": "学习动态",
+    "studyActivityDesc": "最近打卡记录",
+    "scenes": "个场景",
+    "chats": "次聊天",
+    "noTrendData": "暂无数据。创建第一个课程后即可查看趋势。",
+    "noSceneData": "生成课程后即可查看场景分布。",
+    "noChatData": "暂无聊天记录。",
+    "noCourses": "暂无课程。创建你的第一个课堂吧！",
+    "noDataTitle": "暂无数据",
+    "noDataDesc": "创建你的第一个 AI 课堂或在学习打卡中记录学习进度，统计数据将在此展示。",
+    "createClassroom": "创建课堂",
+    "back": "返回",
+    "total": "总计"
   }
 }

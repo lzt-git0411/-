@@ -23,6 +23,7 @@ import {
   Sparkles,
   Atom,
   X,
+  LayoutDashboard,
 } from 'lucide-react';
 import { useI18n } from '@/lib/hooks/use-i18n';
 import { LanguageSwitcher } from '@/components/language-switcher';
@@ -56,6 +57,7 @@ import { Tooltip, TooltipContent, TooltipTrigger } from '@/components/ui/tooltip
 import { useDraftCache } from '@/lib/hooks/use-draft-cache';
 import { SpeechButton } from '@/components/audio/speech-button';
 import { useImportClassroom } from '@/lib/import/use-import-classroom';
+import { StudyCheckinButton } from '@/components/study-checkin';
 
 const log = createLogger('Home');
 
@@ -68,6 +70,13 @@ interface FormState {
   requirement: string;
   webSearch: boolean;
   interactiveMode: boolean;
+}
+
+function getFileType(filename: string): 'pdf' | 'word' | 'image' {
+  const ext = filename.split('.').pop()?.toLowerCase() || '';
+  if (ext === 'pdf') return 'pdf';
+  if (['docx', 'doc'].includes(ext)) return 'word';
+  return 'image';
 }
 
 const initialFormState: FormState = {
@@ -323,10 +332,12 @@ function HomePage() {
       let pdfFileName: string | undefined;
       let pdfProviderId: string | undefined;
       let pdfProviderConfig: { apiKey?: string; baseUrl?: string } | undefined;
+      let uploadedFileType: 'pdf' | 'word' | 'image' | undefined;
 
       if (form.pdfFile) {
         pdfStorageKey = await storePdfBlob(form.pdfFile);
         pdfFileName = form.pdfFile.name;
+        uploadedFileType = getFileType(form.pdfFile.name);
 
         const settings = useSettingsStore.getState();
         pdfProviderId = settings.pdfProviderId;
@@ -349,6 +360,7 @@ function HomePage() {
         pdfFileName,
         pdfProviderId,
         pdfProviderConfig,
+        uploadedFileType,
         sceneOutlines: null,
         currentStep: 'generating' as const,
       };
@@ -462,6 +474,20 @@ function HomePage() {
         </div>
 
         <div className="w-[1px] h-4 bg-gray-200 dark:bg-gray-700" />
+
+        {/* Study Check-in */}
+        <StudyCheckinButton />
+
+        <div className="w-[1px] h-4 bg-gray-200 dark:bg-gray-700" />
+
+        {/* Dashboard */}
+        <button
+          onClick={() => router.push('/dashboard')}
+          className="p-2 rounded-full text-gray-400 dark:text-gray-500 hover:bg-white dark:hover:bg-gray-700 hover:text-gray-800 dark:hover:text-gray-200 hover:shadow-sm transition-all"
+          title="Teaching Dashboard"
+        >
+          <LayoutDashboard className="w-4 h-4" />
+        </button>
 
         {/* Settings Button */}
         <div className="relative">

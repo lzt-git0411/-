@@ -23,6 +23,7 @@ export interface GenerationSessionState {
   pdfFileName?: string;
   pdfProviderId?: string;
   pdfProviderConfig?: { apiKey?: string; baseUrl?: string };
+  uploadedFileType?: 'pdf' | 'word' | 'image';
   // Web search context
   researchContext?: string;
   researchSources?: Array<{ title: string; url: string }>;

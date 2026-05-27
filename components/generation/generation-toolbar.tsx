@@ -1,7 +1,7 @@
 'use client';
 
 import { useState, useRef, useMemo } from 'react';
-import { Bot, Brain, Check, Paperclip, FileText, X, Globe2, Search } from 'lucide-react';
+import { Bot, Brain, Check, Paperclip, FileText, Image, X, Globe2, Search, File } from 'lucide-react';
 import { Popover, PopoverContent, PopoverTrigger } from '@/components/ui/popover';
 import {
   Select,
@@ -37,8 +37,33 @@ import type { SettingsSection } from '@/lib/types/settings';
 import { MediaPopover } from '@/components/generation/media-popover';
 
 // ─── Constants ───────────────────────────────────────────────
-const MAX_PDF_SIZE_MB = 50;
-const MAX_PDF_SIZE_BYTES = MAX_PDF_SIZE_MB * 1024 * 1024;
+const MAX_FILE_SIZE_MB = 50;
+const MAX_FILE_SIZE_BYTES = MAX_FILE_SIZE_MB * 1024 * 1024;
+
+const ACCEPTED_FILE_TYPES = '.pdf,.docx,.doc,.png,.jpg,.jpeg,.gif,.webp';
+
+function getFileIcon(filename: string) {
+  const ext = filename.split('.').pop()?.toLowerCase() || '';
+  if (ext === 'pdf') return FileText;
+  if (['docx', 'doc'].includes(ext)) return File;
+  if (['png', 'jpg', 'jpeg', 'gif', 'webp', 'bmp', 'svg'].includes(ext)) return Image;
+  return Paperclip;
+}
+
+function getFileTypeLabel(filename: string, t: (key: string) => string): string {
+  const ext = filename.split('.').pop()?.toLowerCase() || '';
+  const typeMap: Record<string, string> = {
+    pdf: 'PDF',
+    docx: 'Word',
+    doc: 'Word',
+    png: 'PNG',
+    jpg: 'JPEG',
+    jpeg: 'JPEG',
+    gif: 'GIF',
+    webp: 'WebP',
+  };
+  return typeMap[ext] || ext.toUpperCase();
+}
 
 // ─── Types ───────────────────────────────────────────────────
 export interface GenerationToolbarProps {
@@ -111,10 +136,19 @@ export function GenerationToolbar({
   const currentThinkingConfig =
     thinkingConfigs[getThinkingConfigKey(currentProviderId, currentModelId)];
 
-  // PDF handler
+  function isAcceptedFileType(file: File): boolean {
+    const ext = file.name.split('.').pop()?.toLowerCase() || '';
+    const acceptedExts = ['pdf', 'docx', 'doc', 'png', 'jpg', 'jpeg', 'gif', 'webp'];
+    if (acceptedExts.includes(ext)) return true;
+    const mimePrefix = file.type.split('/')[0];
+    if (mimePrefix === 'image') return true;
+    return false;
+  }
+
+  // File handler
   const handleFileSelect = (file: File) => {
-    if (file.type !== 'application/pdf') return;
-    if (file.size > MAX_PDF_SIZE_BYTES) {
+    if (!isAcceptedFileType(file)) return;
+    if (file.size > MAX_FILE_SIZE_BYTES) {
       onPdfError(t('upload.fileTooLarge'));
       return;
     }
@@ -193,15 +227,16 @@ export function GenerationToolbar({
             )}
           </PopoverTrigger>
           <PopoverContent align="start" className="w-72 p-0">
-            {/* Parser selector */}
-            <div className="flex items-center gap-2 px-3 pt-3 pb-2">
-              <span className="text-xs font-medium text-muted-foreground shrink-0">
-                {t('toolbar.pdfParser')}
-              </span>
-              <Select
-                value={pdfProviderId}
-                onValueChange={(v) => setPDFProvider(v as PDFProviderId)}
-              >
+            {/* Only show parser selector when a PDF is attached */}
+            {pdfFile && pdfFile.name.toLowerCase().endsWith('.pdf') && (
+              <div className="flex items-center gap-2 px-3 pt-3 pb-2">
+                <span className="text-xs font-medium text-muted-foreground shrink-0">
+                  {t('toolbar.pdfParser')}
+                </span>
+                <Select
+                  value={pdfProviderId}
+                  onValueChange={(v) => setPDFProvider(v as PDFProviderId)}
+                >
                 <SelectTrigger className="h-7 text-xs flex-1 min-w-0">
                   <SelectValue />
                 </SelectTrigger>
@@ -231,6 +266,7 @@ export function GenerationToolbar({
                 </SelectContent>
               </Select>
             </div>
+            )}
 
             {/* Upload area / file info */}
             <div className="px-3 pb-3">
@@ -238,7 +274,7 @@ export function GenerationToolbar({
                 type="file"
                 ref={fileInputRef}
                 className="hidden"
-                accept=".pdf"
+                accept={ACCEPTED_FILE_TYPES}
                 onChange={(e) => {
                   const f = e.target.files?.[0];
                   if (f) handleFileSelect(f);
@@ -249,12 +285,15 @@ export function GenerationToolbar({
                 <div className="space-y-2">
                   <div className="flex items-center gap-2">
                     <div className="size-8 rounded-lg bg-violet-100 dark:bg-violet-900/30 flex items-center justify-center shrink-0">
-                      <FileText className="size-4 text-violet-600 dark:text-violet-400" />
+                      {(() => {
+                        const Icon = getFileIcon(pdfFile.name);
+                        return <Icon className="size-4 text-violet-600 dark:text-violet-400" />;
+                      })()}
                     </div>
                     <div className="min-w-0 flex-1">
                       <p className="text-sm font-medium truncate">{pdfFile.name}</p>
                       <p className="text-xs text-muted-foreground">
-                        {(pdfFile.size / 1024 / 1024).toFixed(2)} MB
+                        {getFileTypeLabel(pdfFile.name, t)} · {(pdfFile.size / 1024 / 1024).toFixed(2)} MB
                       </p>
                     </div>
                   </div>
@@ -262,7 +301,7 @@ export function GenerationToolbar({
                     onClick={() => onPdfFileChange(null)}
                     className="w-full text-xs text-destructive hover:underline text-left"
                   >
-                    {t('toolbar.removePdf')}
+                    {t('toolbar.removeFile')}
                   </button>
                 </div>
               ) : (
@@ -287,9 +326,9 @@ export function GenerationToolbar({
                   }}
                 >
                   <Paperclip className="size-5 text-muted-foreground/50 mb-1.5" />
-                  <p className="text-xs font-medium">{t('toolbar.pdfUpload')}</p>
+                  <p className="text-xs font-medium">{t('toolbar.fileUpload')}</p>
                   <p className="text-[10px] text-muted-foreground/60 mt-0.5">
-                    {t('upload.pdfSizeLimit')}
+                    {t('upload.fileSizeLimit')}
                   </p>
                 </div>
               )}

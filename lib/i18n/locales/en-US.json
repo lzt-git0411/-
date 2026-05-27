@@ -11,8 +11,8 @@
   },
   "toolbar": {
     "pdfParser": "Parser",
-    "pdfUpload": "Upload PDF",
-    "removePdf": "Remove file",
+    "fileUpload": "Upload file",
+    "removeFile": "Remove file",
     "webSearchOn": "Enabled",
     "webSearchOff": "Click to enable",
     "webSearchDesc": "Search the web for up-to-date information before generation",
@@ -312,11 +312,11 @@
     "searchEmpty": "No courses match your search"
   },
   "upload": {
-    "pdfSizeLimit": "Supports PDF files up to 50MB",
+    "fileSizeLimit": "Supports PDF, Word, and image files up to 50MB",
     "generateFailed": "Failed to generate classroom, please try again",
     "requirementPlaceholder": "Tell me anything you want to learn, e.g.\n\"Teach me Python from scratch in 30 minutes\"\n\"Explain Fourier Transform on the whiteboard\"\n\"How to play the board game Avalon\"",
     "requirementRequired": "Please enter course requirements",
-    "fileTooLarge": "File too large. Please select a PDF file smaller than 50MB"
+    "fileTooLarge": "File too large. Please select a file smaller than 50MB"
   },
   "generation": {
     "analyzingPdf": "Analyzing PDF Document",
@@ -1038,9 +1038,64 @@
     "speed": "Speed",
     "language": "Language"
   },
+  "checkin": {
+    "checkIn": "Check in",
+    "checkedIn": "Checked in today",
+    "title": "Study Check-in",
+    "whatLearned": "What did you learn?",
+    "contentPlaceholder": "Write down what you learned or your thoughts...",
+    "save": "Save",
+    "saving": "Saving...",
+    "cancel": "Cancel",
+    "edit": "Edit",
+    "done": "Done",
+    "close": "Close",
+    "history": "History",
+    "showAll": "Show all",
+    "writeReflection": "Write a reflection...",
+    "checkInNow": "Check in now",
+    "today": "Today",
+    "yesterday": "Yesterday"
+  },
   "accessCode": {
     "title": "Enter Access Code",
     "placeholder": "Access code",
     "error": "Invalid access code. Please try again."
+  },
+  "dashboard": {
+    "title": "Teaching Dashboard",
+    "subtitle": "Analytics & insights for your AI classroom",
+    "totalCourses": "Total Courses",
+    "totalScenes": "Total Scenes",
+    "chatMessages": "Chat Messages",
+    "studyDays": "Study Days",
+    "aiAgents": "AI Agents",
+    "sessions": "sessions",
+    "dayStreak": "-day streak",
+    "courseTrend": "Course Generation Trend",
+    "courseTrendDesc": "Courses created per month",
+    "sceneDistribution": "Scene Type Distribution",
+    "sceneDistributionDesc": "How course content is composed",
+    "sceneSlide": "Slides",
+    "sceneQuiz": "Quizzes",
+    "sceneInteractive": "Interactive",
+    "scenePbl": "PBL",
+    "chatActivity": "Chat Activity by Course",
+    "chatActivityDesc": "Messages exchanged per course",
+    "recentCourses": "Recent Courses",
+    "recentCoursesDesc": "Latest classrooms created",
+    "studyActivity": "Study Activity",
+    "studyActivityDesc": "Recent check-in records",
+    "scenes": "scenes",
+    "chats": "chats",
+    "noTrendData": "No data yet. Create your first course to see trends.",
+    "noSceneData": "Generate a course to see scene distribution.",
+    "noChatData": "No chat sessions yet.",
+    "noCourses": "No courses yet. Create your first classroom!",
+    "noDataTitle": "No data yet",
+    "noDataDesc": "Create your first AI classroom or check in a study session to see analytics here.",
+    "createClassroom": "Create a Classroom",
+    "back": "Back",
+    "total": "Total"
   }
 }
